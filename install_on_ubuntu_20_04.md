@@ -43,6 +43,8 @@ cd plantnet-publish
 ```
 mkdir app/cache && chmod 777 app/cache && sudo chgrp www-data app/cache && sudo chmod g+s -R app/cache
 mkdir app/logs && chmod 777 app/logs && sudo chgrp www-data app/logs && sudo chmod g+s -R app/logs
+mkdir -p web/media/cache
+sudo chgrp -R www-data web/media
 ```
 
 ```
@@ -54,10 +56,54 @@ composer install
 php app/check.php
 ```
 
-## restore prod data
+## restore prod data from Bourgeais
+
+### on Bourgeais: dump mongodb databases
+
+```
+mkdir mongodb-dump
+cd mongodb-dump
+/opt/mongodb-linux-x86_64-2.4.3/bin/mongodump -o . -v
+```
+(or use `mongodump -o . -d database_name` to dump a single base; you'll need at least: `publish_prod` and one project database like `publish_prod_adventilles`)
+
+### on new machine: restore mongodb databases
+
+Get dump data from Bourgeais using `sftp`.
+
+Restore databases using [restore-mongodb2-dumps.sh](https://github.com/plantnet/plantnet-publish/blob/master/restore-mongodb2-dumps.sh)
+
+### on new machine: copy media
+
+Copy the following data from Bourgeais using `sftp`:
+ * `/opt/www/org.plantnet-project.publishv2/prod/shared/web/banners/` to `plantnet-publish/web/banners`
+ * `/opt/www/org.plantnet-project.publishv2/prod/shared/web/uploads/` to `plantnet-publish/web/uploads`
+
+## finalize installation
+
+### edit config
+
+edit `app/config/parameters.yml`
+set `mdb_base` to `publish_prod`
 
 ### create superuser if needed
 ```
 php app/console fos:user:create
-php pp/console fos:user:promote admin ROLE_SUPER_ADMIN
+php app/console fos:user:promote admin ROLE_SUPER_ADMIN
 ```
+
+### generate assets
+```
+php app/console assets:install --symlink
+php app/console assetic:dump --env=prod
+```
+
+### clear cache
+
+```
+php app/console cache:clear --env=prod
+```
+
+## done
+
+Ready to run
