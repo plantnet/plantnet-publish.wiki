@@ -1,12 +1,5 @@
 # Installation on Ubuntu 20.04
 
-## prepare system
-
-```sh
-sudo adduser admin www-data
-```
-log out / log in again
-
 ## install system packages
 
 ```sh
@@ -32,5 +25,10 @@ See https://www.digitalocean.com/community/tutorials/how-to-install-and-use-comp
 sudo a2enmod rewrite
 sudo systemctl restart apache2
 ```
+
+```sh
+sudo adduser admin www-data
+```
+log out / log in again
 
 ## install and configure app
