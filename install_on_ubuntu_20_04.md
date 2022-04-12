@@ -28,6 +28,33 @@ sudo a2enmod rewrite
 sudo systemctl restart apache2
 ```
 
+### create virtualhost
+
+```
+sudo ln -s /PATH/TO/plantnet-publish /var/www/publish
+```
+
+Create a simple VirtualHost in `/etc/apache2/sites-available/001-publish.conf` on this model
+```
+<VirtualHost *:80>
+        ServerName publish.plantnet.org
+        ServerAdmin webmaster@localhost
+        ServerSignature off
+
+        DocumentRoot /var/www/publish/web
+
+        ErrorLog ${APACHE_LOG_DIR}/publish_error.log
+        CustomLog ${APACHE_LOG_DIR}/publish_access.log combined
+</VirtualHost>
+```
+
+```
+sudo a2ensite 001-publish.conf
+sudo systelctl restart apache2
+```
+
+### adjust permissions
+
 ```
 sudo adduser admin www-data
 ```
