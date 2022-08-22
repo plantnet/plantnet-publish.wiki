@@ -131,6 +131,17 @@ php app/console assetic:dump --env=prod
 php app/console cache:clear --env=prod
 ```
 
+### fix a few permissions
+```
+sudo chown www-data:www-data -R web/banners
+sudo chown www-data:www-data web/uploads
+```
+### increase PHP memory limit for exports
+edit `web/.htaccess`
+```
+php_value memory_limit 1024M
+```
+
 ## done
 
 Ready to run
