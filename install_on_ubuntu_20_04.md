@@ -8,7 +8,7 @@ curl -fsSL https://deb.nodesource.com/setup_10.x | sudo -E bash -
 
 
 ```
-sudo apt install apache2 imagemagick libapache2-mod-php git mongodb mongodb-clients php-curl php-gd php-imagick php-intl php-mongodb php-tidy php-cli php-xml php-mbstring php-mysql varnish nodejs
+sudo apt install apache2 imagemagick libapache2-mod-php git mongodb mongodb-clients php-curl php-gd php-imagick php-intl php-mongodb php-tidy php-cli php-xml php-mbstring php-mysql php-zip varnish nodejs
 ```
 
 ```
