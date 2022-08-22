@@ -136,10 +136,11 @@ php app/console cache:clear --env=prod
 sudo chown www-data:www-data -R web/banners
 sudo chown www-data:www-data web/uploads
 ```
-### increase PHP memory limit for exports
+### increase PHP memory and execution time limits for exports and geo search
 edit `web/.htaccess`
 ```
 php_value memory_limit 2048M
+php_value max_execution_time 300
 ```
 
 ## done
