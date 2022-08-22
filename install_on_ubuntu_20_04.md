@@ -139,7 +139,7 @@ sudo chown www-data:www-data web/uploads
 ### increase PHP memory limit for exports
 edit `web/.htaccess`
 ```
-php_value memory_limit 1024M
+php_value memory_limit 2048M
 ```
 
 ## done
