@@ -17,9 +17,11 @@ sudo ln -s /usr/bin/node /usr/bin/nodejs
 sudo ln -s /usr/lib/node_modules /usr/local/lib/node_modules
 ```
 
-## install Composer
+## install Composer v.2.2
 
 See https://www.digitalocean.com/community/tutorials/how-to-install-and-use-composer-on-ubuntu-20-04-fr
+
+**WARNING** versions greater than 2.2.x will **not** work; when running `php composer-setup.php` use for ex. `--version=2.2.9` switch to install a compatible version.
 
 ## configure Apache
 
